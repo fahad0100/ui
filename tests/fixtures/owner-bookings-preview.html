@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>معاينة طلبات الحجز — بيانات وهمية</title>
+<link rel="stylesheet" href="/src/styles/tokens.css"><link rel="stylesheet" href="/src/styles/base.css"><link rel="stylesheet" href="/src/styles/layout.css"><link rel="stylesheet" href="/src/styles/components.css"><link rel="stylesheet" href="/src/styles/features.css"><link rel="stylesheet" href="/src/styles/forms.css">
+<body><div id="preview"></div><script type="module">
+import {models} from '/src/domain/index.mjs';
+import {primitives} from '/src/ui/primitives.mjs?v=owner-bookings-1';
+import {icon} from '/src/ui/icons.mjs';
+import {esc,createFormatters} from '/src/core/format.mjs';
+import {createOwnerBookingsUI} from '/src/features/owner-bookings.mjs?v=3';
+const format=createFormatters(), S=models.studs;
+const demoStud={...S.items[0],ownerPhone:'500000001',image:'/assets/camel.jpg'};
+const common={studId:demoStud.id,userName:'حاجز تجريبي',userPhone:'500000002',cardMask:'••••1234',count:2,female:'مجاهيم',notes:'الوصول في بداية الفترة المحددة.',accepted:true,created:new Date().toISOString()};
+const state={auth:{phone:demoStud.ownerPhone},reservations:[
+ {...common,id:'preview-active',reference:'TEST-001',date:S.addDays(S.todayKey(),2),slot:'evening',status:'confirmed'},
+ {...common,id:'preview-completed',reference:'TEST-002',date:S.addDays(S.todayKey(),-2),slot:'morning',status:'confirmed'},
+ {...common,id:'preview-cancelled',reference:'TEST-003',date:S.addDays(S.todayKey(),-1),slot:'evening',status:'cancelled'}
+]};
+S.items.push(demoStud);
+const UI=primitives.create({esc,icon});
+const feature=createOwnerBookingsUI({state,models,UI,esc,icon,...format,stud:id=>id===demoStud.id?demoStud:null,formatDay:key=>new Intl.DateTimeFormat('ar-SA',{calendar:'gregory',dateStyle:'full'}).format(new Date(key+'T12:00:00Z')),layout:content=>UI.shell(content,{route:'booking-requests',brand:'<strong>معاينة ببيانات وهمية</strong>'}),related:s=>`<div class="related-ad">${esc(s.name)}</div>`,notFound:()=>'<h1>الطلب غير متاح</h1>'});
+function render(){const [route,id]=(location.hash.slice(2)||'booking-requests/current').split('/');document.querySelector('#preview').innerHTML=route==='booking-request'?feature.details(id):feature.list(id);}
+addEventListener('hashchange',render);render();
+</script></body></html>

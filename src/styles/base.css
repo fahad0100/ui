@@ -1,0 +1,188 @@
+/* Document and accessible native-control defaults. */
+* {
+  box-sizing: border-box;
+}
+html {
+  min-width: 320px;
+  scroll-behavior: auto;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #e9e9e9;
+  color: var(--ink);
+  font: 400 15px/1.7 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+button, input, textarea, select, a {
+  -webkit-tap-highlight-color: transparent;
+}
+button, a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img, svg, video {
+  vertical-align: middle;
+}
+img {
+  max-width: 100%;
+}
+h1, h2, h3, p, ol, ul, dl {
+  margin: 0;
+}
+h1, h2, h3 {
+  line-height: 1.45;
+}
+h1 {
+  font-size: 26px;
+  font-weight: 800;
+}
+h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: var(--focus);
+}
+button:disabled {
+  cursor: default;
+}
+button:disabled:not(.booking-day) {
+  opacity: .5;
+}
+input[type='checkbox'], input[type='radio'] {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin: 0;
+  accent-color: var(--dark);
+}
+:where(input:not([type='checkbox']):not([type='radio']):not([type='hidden']), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  border: 1px solid #dbdbdb;
+  border-radius: var(--radius-sm);
+  padding: 12px 13px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+  outline: none;
+}
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+input::placeholder, textarea::placeholder {
+  color: #787878;
+  font-size: 13px;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--dark);
+  box-shadow: var(--focus);
+}
+input[readonly] {
+  background: #f2f2f2;
+  color: var(--secondary);
+}
+a, button, input, select, textarea, summary {
+  scroll-margin-top: 90px;
+}
+summary {
+  cursor: pointer;
+}
+.ltr {
+  direction: ltr;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.between {
+  justify-content: space-between;
+}
+.stack {
+  display: grid;
+  gap: 18px;
+}
+.wide {
+  width: 100%;
+}
+.small {
+  font-size: 13px;
+}
+.tiny {
+  font-size: 11px;
+}
+.muted {
+  color: var(--muted);
+}
+.eyebrow {
+  font-size: 10px;
+  color: var(--secondary);
+  font-weight: 700;
+}
+.icon {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.icon.saved {
+  fill: currentColor;
+}
+.sr-only, .skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  top: 10px;
+  inset-inline-start: 12px;
+  z-index: 100;
+  background: #fff;
+  border: 2px solid var(--ink);
+  padding: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,30 @@
+(function (root) {
+  'use strict';
+  const normalizeDigits = value => String(value).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  function normalizePhone(value) {
+    let phone = normalizeDigits(value).replace(/[\s()+-]/g, '');
+    if (phone.startsWith('00966')) phone = phone.slice(5);
+    else if (phone.startsWith('966')) phone = phone.slice(3);
+    if (phone.startsWith('0')) phone = phone.slice(1);
+    return /^5\d{8}$/.test(phone) ? phone : null;
+  }
+  const DEMO_CODE = '123456';
+  const seed = [
+    { id:'camel', title:'قعود مجاهيم طيّب — عمره سنتين', category:'حلال البدو', sub:'الإبل', image:'assets/camel.jpg', gallery:['assets/camel.jpg'], owner:'سالم العتيبي', region:'الرياض', city:'الرياض — الجنادرية', address:'حي الجنادرية، بالقرب من سوق الإبل. المعاينة في المراح بعد التنسيق مع الناشر.', map:true, publicPhone:true, contact:'both', priceType:'bid', price:18500, negotiable:false, created:'2026-11-23T15:00:00Z', updated:'2026-11-23T18:00:00Z', description:'قعود مجاهيم طيّب، تربية مراح، عمره سنتين (حق). مطعّم وبصحة طيبة وخالٍ من العذاريب. المعاينة متاحة في المراح بعد التنسيق، والبيع على السوم.', specs:[['النوع','مجاهيم'],['الحالة','قعود'],['العدد','١'],['السن','سنتين (حق)'],['الصحة','مطعّم • خالٍ من العذاريب']], tags:['مجاهيم','قعود','حق'], commentCount:8, bidCount:12 },
+    { id:'equipment', title:'أحواض فايبر قلاس جديدة — ٣ قطع', category:'معدات', sub:'مستلزمات المراح', image:'assets/equipment.jpg', gallery:['assets/equipment.jpg'], owner:'عبدالله الشمري', region:'القصيم', city:'بريدة — حي الصناعية', address:'حي الصناعية، مستودعات مستلزمات المزارع. الاستلام من المستودع بالتنسيق المسبق.', map:false, publicPhone:true, contact:'call', priceType:'fixed', price:4500, negotiable:true, created:'2026-11-23T13:00:00Z', updated:'2026-11-23T17:00:00Z', description:'ثلاث قطع فايبر قلاس جديدة باللون الأسود. مبطّنة ومقاومة للماء والحريق. الأبعاد الموضّحة لكل قطعة، والاستلام من المستودع. السعر لجميع القطع وقابل للتفاوض.', specs:[['المادة','فايبر قلاس'],['المواصفات','مبطّنة • ضد الماء • ضد الحريق'],['العدد','٣'],['اللون','أسود'],['الطول','٣ متر'],['العرض','٤ متر'],['الارتفاع','٦ متر'],['وحدة القياس','متر'],['الحالة','جديد']],tags:['فايبر','أحواض','معدات'],commentCount:3,bidCount:0 },
+    { id:'car', title:'نيسان باترول ٢٠٢٦ — جديد',category:'سيارات',sub:'سيارات صغيرة',image:'assets/car.jpg',gallery:['assets/car.jpg'],owner:'فهد العازمي',region:'الرياض',city:'الرياض — حي القادسية',address:'حي القادسية، بالقرب من معارض السيارات. تفاصيل المعاينة عبر المحادثة.',map:true,publicPhone:false,contact:'none',priceType:'fixed',price:295000,negotiable:false,created:'2026-11-22T14:00:00Z',updated:'2026-11-23T16:00:00Z',description:'نيسان باترول موديل ٢٠٢٦، جديد وممشاه ١٠ كيلومترات. البدي سليم وخالٍ من الحوادث، والمحركات شرط الفحص، ولا يشكو من أي عذاريب. التواصل عبر محادثة التطبيق.',specs:[['اسم الماركة','نيسان'],['الحالة','جديد'],['الموديل','٢٠٢٦'],['الممشى','١٠ كيلو'],['حالة السيارة','البدي سليم وخالٍ من الحوادث\nالمحركات شرط الفحص\nلا تشكو من أي عذاريب']],tags:['نيسان','باترول','2026','٢٠٢٦'],commentCount:3,bidCount:0 },
+    {id:'feed',title:'برسيم عالي الجودة — ١٠٠ كيس',category:'أعلاف',sub:'برسيم',image:'assets/feed.jpg',gallery:['assets/feed.jpg'],owner:'ناصر الحربي',region:'حائل',city:'حائل — سوق الأعلاف',address:'سوق الأعلاف، مستودعات الجهة الشرقية. يتم تنسيق التحميل عبر الواتساب.',map:false,publicPhone:true,contact:'whatsapp',priceType:'fixed',price:72,unit:'كيس',negotiable:false,created:'2026-11-22T12:00:00Z',updated:'2026-11-23T15:00:00Z',description:'برسيم عالي الجودة، مجفف جيدًا وخالٍ من الشوائب. المتوفر ١٠٠ كيس، وزن الكيس ٥٠ كجم، وسعر الكيس ٧٢ ريالًا. الشحن على المشتري.',specs:[['نوع العلف','برسيم'],['العدد','١٠٠'],['وزن المفرد','٥٠ كجم'],['السعر للمفرد','٧٢ ريال'],['وحدة القياس','كيس'],['المواصفات','جودة عالية • مجفف جيدًا • خالٍ من الشوائب'],['ملاحظة','الشحن على المشتري']],tags:['برسيم','كيس','علف'],commentCount:3,bidCount:0},
+    {id:'sheep',title:'فحل نجدي أصيل — تربية مراح',category:'حلال البدو',sub:'الغنم',image:'assets/sheep.jpg',gallery:['assets/sheep.jpg'],owner:'محمد الدوسري',region:'القصيم',city:'بريدة — شمال المدينة',address:'مراح شمال بريدة، يتم إرسال الوصف التفصيلي بعد التنسيق مع الناشر.',map:false,publicPhone:true,contact:'both',priceType:'fixed',price:2500,negotiable:true,created:'2026-11-21T12:00:00Z',updated:'2026-11-23T14:00:00Z',description:'فحل نجدي أصيل، تربية مراح، بصحة ممتازة وخالٍ من العذاريب. المعاينة متاحة بعد التنسيق مع الناشر.',specs:[['النوع','نجدي'],['الحالة','فحل'],['العدد','١'],['السن','سنتان'],['الصحة','مطعّم • خالٍ من العذاريب']],tags:['نجدي','أغنام','فحل'],commentCount:3,bidCount:0}
+  ];
+  function canContact(ad, method) { return ad.publicPhone && (ad.contact === 'both' || ad.contact === method); }
+  function remainingSeconds(deadline, now = Date.now()) { return Math.max(0, Math.ceil((deadline - now) / 1000)); }
+  function filterAds(ads, filters) {
+    const query = normalizeDigits(filters.q || '').trim().toLowerCase();
+    let result = ads.filter(ad => (!query || normalizeDigits([ad.title,ad.owner,ad.category,ad.sub,ad.region,...ad.tags].join(' ')).toLowerCase().includes(query)) && (!filters.category || ad.category === filters.category) && (!filters.sub || ad.sub === filters.sub) && (!filters.region || ad.region === filters.region) && (!filters.priceType || ad.priceType === filters.priceType) && (!filters.savedOnly || filters.saved.includes(ad.id)));
+    return result.sort((a,b) => filters.sort === 'price-asc' ? a.price-b.price : filters.sort === 'price-desc' ? b.price-a.price : new Date(b.created)-new Date(a.created));
+  }
+  function parseBid(value, current) { const amount=Number(normalizeDigits(value).replace(/[,٬\s]/g,''));return Number.isFinite(amount) && amount > current && amount <= 1000000000 ? amount : null; }
+  const api={seed,DEMO_CODE,normalizeDigits,normalizePhone,canContact,remainingSeconds,filterAds,parseBid};
+  if(typeof module!=='undefined' && module.exports) module.exports=api;
+  else root.Badawah=api;
+})(typeof window==='undefined'?globalThis:window);

@@ -1,0 +1,61 @@
+{
+  "src/features/listing-details.mjs": [
+    "entry",
+    "message"
+  ],
+  "src/features/reservation.mjs": [
+    "date",
+    "count",
+    "showBookerName",
+    "showBookerName",
+    "notes",
+    "cardNumber",
+    "accepted",
+    "pledge"
+  ],
+  "src/features/market.mjs": [
+    "category",
+    "sub",
+    "region"
+  ],
+  "src/features/herd.mjs": [
+    "note",
+    "name",
+    "birthDate",
+    "description"
+  ],
+  "src/features/owner-bookings.mjs": [],
+  "src/features/booking.mjs": [
+    "type",
+    "city"
+  ],
+  "src/features/reports.mjs": [
+    "reason",
+    "notes"
+  ],
+  "src/features/settings.mjs": [
+    "name",
+    "email",
+    "topic",
+    "message",
+    "language",
+    "language"
+  ],
+  "src/features/auth.mjs": [
+    "phone",
+    "terms"
+  ],
+  "src/features/members.mjs": [],
+  "src/features/publishing.mjs": [
+    "${esc(key)}",
+    "${esc(key)}",
+    "${esc(key)}",
+    "${esc(key)}",
+    "${key}",
+    "${key}",
+    "map",
+    "detail-count",
+    "detail-unitPrice"
+  ],
+  "src/features/enhancements.mjs": []
+}

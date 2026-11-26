@@ -1,0 +1,206 @@
+/* The mobile shell is the only layout, including on wide monitors. */
+#app {
+  max-width: var(--app-width);
+  width: 100%;
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: var(--canvas);
+  box-shadow: 0 0 0 1px #24242407;
+}
+.shell, .workspace {
+  min-height: 100dvh;
+  min-width: 0;
+}
+.topbar {
+  height: calc(var(--header-height) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) var(--inset) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffffed;
+  border-bottom: 1px solid #e6e6e6;
+  backdrop-filter: blur(18px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.brand-mark {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-word {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+.mobile-brand small {
+  display: none;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.demo-chip {
+  font-size: 9px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.page {
+  padding: 24px var(--inset) var(--bottom-space);
+  min-width: 0;
+  max-width: 100%;
+}
+.page:focus {
+  outline: none;
+  box-shadow: none;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+.page-head > div {
+  min-width: 0;
+}
+.page-head h1 {
+  font-size: 26px;
+  letter-spacing: -.4px;
+}
+.page-head p {
+  font-size: 12px;
+  color: var(--secondary);
+  line-height: 1.8;
+  margin-top: 5px;
+}
+.page-head > .compact-button {
+  flex-shrink: 0;
+}
+.subpage, .settings-page, .market-main, .detail-main {
+  min-width: 0;
+  max-width: 100%;
+}
+.market-grid, .detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.detail-main {
+  display: grid;
+  gap: 16px;
+}
+.detail-side > section {
+  display: none;
+}
+.ad-number {
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  padding: 6px 0;
+}
+.inline-mobile {
+  display: block;
+}
+.mobile-nav {
+  position: fixed;
+  z-index: 40;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: calc(var(--app-width) - 28px);
+  min-height: 72px;
+  padding: 7px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  background: #fffffff5;
+  border: 1px solid #e2e2e2;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px #24242415;
+  backdrop-filter: blur(18px);
+}
+.mobile-nav a {
+  min-height: 56px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #6d6d6d;
+  font-size: 11px;
+}
+.mobile-nav .active {
+  background: var(--dark);
+  color: #fff;
+  font-weight: 700;
+}
+.mobile-nav .icon {
+  width: 21px;
+  height: 21px;
+}
+.detail-actions-mobile, .publish-actions {
+  position: fixed;
+  z-index: 40;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--app-width);
+  padding: 12px var(--inset) calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: #fffffff5;
+  display: flex;
+  gap: 8px;
+  backdrop-filter: blur(18px);
+}
+.detail-actions-mobile > .primary, .publish-actions > .primary {
+  flex: 1;
+  min-width: 0;
+}
+.publish-actions > .outline {
+  flex: 0 0 84px;
+}
+.detail-page .page {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+.focused-flow .page {
+  padding-bottom: 110px;
+}
+@media (max-width: 359px) {
+  :root {
+    --inset: 16px;
+  }
+  .page-head {
+    gap: 10px;
+  }
+  .page-head h1 {
+    font-size: 23px;
+  }
+  .page-head > .compact-button {
+    font-size: 11px;
+    padding-inline: 10px;
+  }
+  .subpage .page-head:has(> .compact-button) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.detail-page[data-route="stud"] .page {
+  padding-bottom: var(--bottom-space);
+}

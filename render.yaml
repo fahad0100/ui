@@ -1,0 +1,7 @@
+# Render Blueprint: deploy as a Static Site, not a Web Service.
+services:
+  - type: web
+    name: badawah-design
+    runtime: static
+    buildCommand: npm run build
+    staticPublishPath: ./dist
